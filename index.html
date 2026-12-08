@@ -12889,3 +12889,234 @@ document.addEventListener('click', event => {
 @media(max-width:560px){.mc-option-group-list{grid-template-columns:1fr}.mc-option-card-heading{align-items:flex-start}.mc-option-card-heading .mc-option-action{font-size:10px;padding:7px 9px}.mc-option-all-tools{display:grid;grid-template-columns:1fr 1fr;width:100%}.mc-option-all-tools select,.mc-option-all-tools>input{width:100%;max-width:none;grid-column:1/-1}.mc-option-status-filters{grid-column:1/-1}.mc-option-modal-price-grid{grid-template-columns:1fr}.mc-option-selection-footer{flex-direction:column;gap:4px}}
 
 </style>
+
+
+<style id="mc-iphone-sales-page-layout-v99">
+/* iPhone-only Sales / New Order refinements. Desktop and iPad styles remain untouched. */
+@media (max-width: 600px) {
+  #orders-page .order-workspace-section {
+    margin: 0 0 calc(92px + env(safe-area-inset-bottom)) !important;
+    border-radius: 15px !important;
+    overflow: visible !important;
+  }
+  #orders-page .ordering-redesign-header {
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    padding: 16px 15px 14px !important;
+  }
+  #orders-page .ordering-heading-copy .eyebrow {
+    font-size: 9px !important;
+    letter-spacing: .14em !important;
+    margin-bottom: 3px !important;
+  }
+  #orders-page .ordering-heading-copy h2 {
+    margin: 0 0 4px !important;
+    font-size: 27px !important;
+    line-height: 1.08 !important;
+  }
+  #orders-page .ordering-heading-copy p {
+    margin: 0 !important;
+    max-width: 100% !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+  #orders-page .ordering-source-control {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #orders-page .ordering-source-btn {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    padding: 8px 5px !important;
+    border-radius: 11px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
+  #orders-page .ordering-source-btn .source-icon {
+    width: 24px !important;
+    height: 24px !important;
+    flex: 0 0 24px !important;
+    display: inline-grid !important;
+    place-items: center !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+  }
+  #orders-page .ordering-source-btn small { display: none !important; }
+
+  #orders-page .add-order-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    gap: 0 !important;
+  }
+  #orders-page .order-menu-pane {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 13px 12px 22px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #efdfd1 !important;
+    box-sizing: border-box !important;
+  }
+  #orders-page .order-menu-filter-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 9px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  #orders-page .order-menu-filter-row #order-menu-search {
+    display: block !important;
+    order: 0 !important;
+    flex: 0 0 43px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 43px !important;
+    min-height: 43px !important;
+    margin: 0 !important;
+    padding: 0 13px 0 38px !important;
+    box-sizing: border-box !important;
+    border: 1px solid #e9d3c1 !important;
+    border-radius: 11px !important;
+    background: #fffdfb !important;
+    font-size: 13px !important;
+  }
+  #orders-page .order-menu-filter-row #order-menu-categories {
+    order: 1 !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 1px 1px 5px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  #orders-page .order-menu-filter-row #order-menu-categories::-webkit-scrollbar { display: none !important; }
+  #orders-page .order-menu-filter-row #order-menu-categories .order-menu-category-btn {
+    flex: 0 0 auto !important;
+    min-height: 35px !important;
+    padding: 8px 13px !important;
+    font-size: 11px !important;
+  }
+
+  #orders-page #products {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #orders-page #products .product {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    padding: 7px !important;
+    border-radius: 13px !important;
+    box-sizing: border-box !important;
+  }
+  #orders-page #products .product-card-image,
+  #orders-page #products .product .product-card-image {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 4 / 3 !important;
+    object-fit: cover !important;
+    padding: 4px !important;
+    border-radius: 9px !important;
+    box-sizing: border-box !important;
+  }
+  #orders-page #products .product-card-content {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    min-width: 0 !important;
+    gap: 5px !important;
+    padding: 9px 3px 3px !important;
+    box-sizing: border-box !important;
+  }
+  #orders-page #products .product-card-content h3 {
+    display: block !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    overflow-wrap: anywhere !important;
+  }
+  #orders-page #products .product-card-content .category {
+    min-height: 0 !important;
+    margin: 0 !important;
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+  }
+  #orders-page #products .product-card-content .price {
+    display: block !important;
+    width: 100% !important;
+    margin: 3px 0 2px !important;
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+  #orders-page #products .product-card-content .add-button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    margin: auto 0 0 !important;
+    padding: 7px 5px !important;
+    border: 1px solid #e97843 !important;
+    border-radius: 9px !important;
+    background: #fff8f2 !important;
+    color: #bd4b1e !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+  }
+  #orders-page .order-details-pane {
+    position: static !important;
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 14px 12px !important;
+    border: 0 !important;
+    border-radius: 0 0 14px 14px !important;
+    box-sizing: border-box !important;
+  }
+  /* Leave scroll room above the fixed four-tab bar and iPhone home indicator. */
+  #orders-page { padding-bottom: calc(82px + env(safe-area-inset-bottom)) !important; }
+}
+</style>
