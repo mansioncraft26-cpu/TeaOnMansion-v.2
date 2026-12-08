@@ -3164,6 +3164,80 @@ th { font-size: 11px !important; font-weight: 600 !important; white-space: nowra
 @media(max-width:900px){.mc-option-all-heading-v94{grid-template-columns:minmax(0,1fr)!important;align-items:start!important}.mc-option-all-toolbar-v94{width:100%!important;justify-self:stretch!important;justify-content:flex-start!important}.mc-option-all-primary-filters-v94{flex:1 1 auto!important}.mc-option-all-primary-filters-v94 input{width:auto!important;max-width:none!important;flex:1 1 220px!important}}
 @media(max-width:620px){.mc-option-all-toolbar-v94{flex-wrap:wrap!important}.mc-option-all-primary-filters-v94{width:100%!important;flex:1 1 100%!important}.mc-option-all-primary-filters-v94 input{min-width:0!important;flex:1 1 auto!important}.mc-option-all-primary-filters-v94 select{flex:0 0 125px!important;width:125px!important}.mc-option-all-secondary-filters-v94{width:100%!important;justify-content:flex-end!important}.mc-option-all-secondary-filters-v94 .mc-option-status-filters{width:auto!important}.mc-option-all-secondary-filters-v94 .mc-option-status-filters button{flex:0 0 auto!important}}
 </style>
+
+<style id="mansion-mobile-bottom-tabs-v96">
+/* iPhone layout: replace the desktop sidebar with a fixed bottom tab bar. */
+.mc-mobile-tabbar{display:none}
+@media(max-width:700px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden!important}
+  .app-shell,.app-shell.sidebar-expanded,.app-shell.sidebar-collapsed{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;grid-template-columns:minmax(0,1fr)!important;overflow:visible!important}
+  .app-shell>.sidebar{display:none!important}
+  .app-content{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0 0 calc(78px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important}
+  .app-header{width:100%!important;min-width:0!important;box-sizing:border-box!important;padding:12px 16px!important}
+  .page-content{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;padding:12px 14px 20px!important;margin:0!important}
+  .page,.page.active{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+  .mc-mobile-tabbar{position:fixed!important;display:flex!important;left:0!important;right:0!important;bottom:0!important;z-index:10020!important;width:100%!important;min-height:62px!important;padding:7px 5px calc(7px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;align-items:center!important;justify-content:space-around!important;gap:2px!important;background:rgba(255,253,250,.97)!important;border-top:1px solid #eadfd4!important;box-shadow:0 -4px 18px rgba(74,48,30,.08)!important;backdrop-filter:blur(14px)!important}
+  .mc-mobile-tab{display:flex!important;flex:1 1 0!important;min-width:0!important;max-width:none!important;height:48px!important;padding:4px 1px!important;margin:0!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#8a786a!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:2px!important;font-size:9px!important;font-weight:650!important;line-height:1.1!important;white-space:nowrap!important}
+  .mc-mobile-tab-icon{display:block!important;font-size:19px!important;line-height:21px!important;font-weight:500!important}
+  .mc-mobile-tab.active{background:#fff0e5!important;color:#a94e20!important}
+  .mc-mobile-tab:active{background:#f8e7d9!important}
+  /* Keep the reporting-period controls inside the viewport, never as an oversized floating pill. */
+  #dashboard-page .dashboard-welcome{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;min-width:0!important}
+  #dashboard-page .dashboard-welcome-copy{width:100%!important;min-width:0!important}
+  #dashboard-page .dashboard-welcome-copy:after{display:none!important}
+  #dashboard-page .dashboard-welcome h1{font-size:clamp(25px,7vw,32px)!important;line-height:1.12!important}
+  #dashboard-page .dashboard-welcome-copy p{font-size:13px!important;line-height:1.4!important}
+  #dashboard-page .dashboard-welcome-tools,#dashboard-page .dashboard-filter-tools{display:flex!important;width:100%!important;min-width:0!important;max-width:100%!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:9px!important;box-sizing:border-box!important}
+  #dashboard-page .dashboard-period-group{display:flex!important;width:100%!important;min-width:0!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important}
+  #dashboard-page .dashboard-period-options{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;gap:5px!important;padding:5px!important;border-radius:13px!important;background:#f8f0e8!important}
+  #dashboard-page .dashboard-period-chip{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;min-height:36px!important;height:auto!important;padding:8px 3px!important;border-radius:8px!important;font-size:11px!important;white-space:normal!important;line-height:1.2!important}
+  #dashboard-page .dashboard-custom-range{display:flex!important;width:100%!important;min-width:0!important;flex-wrap:wrap!important;gap:7px!important}
+  #dashboard-page .dashboard-custom-range[hidden]{display:none!important}
+  #dashboard-page .dashboard-custom-range label{flex:1 1 120px!important;min-width:0!important}
+  #dashboard-page .dashboard-custom-range input{width:100%!important;min-width:0!important;box-sizing:border-box!important}
+  #dashboard-page .dashboard-export-button{width:100%!important;min-height:42px!important}
+  #dashboard-page .dashboard-period-caption{margin:0 0 12px!important;font-size:11px!important;line-height:1.45!important}
+  #dashboard-page .dashboard-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;gap:9px!important}
+  #dashboard-page .dashboard-kpi-card{min-width:0!important;box-sizing:border-box!important}
+  #dashboard-page .dashboard-main-grid{grid-template-columns:minmax(0,1fr)!important;width:100%!important}
+  #dashboard-page .section{min-width:0!important;box-sizing:border-box!important}
+}
+@media(max-width:380px){
+  .mc-mobile-tab{font-size:8px!important}
+  .mc-mobile-tab-icon{font-size:18px!important}
+  #dashboard-page .dashboard-kpi-grid{gap:7px!important}
+  #dashboard-page .dashboard-kpi-card{padding:9px!important}
+  #dashboard-page .dashboard-period-chip{font-size:10px!important}
+}
+</style>
+
+
+<style id="mansion-mobile-four-tab-navigation-v97">
+.mc-mobile-more-backdrop,.mc-mobile-more-panel{display:none}
+@media(max-width:700px){
+  .mc-mobile-tabbar{justify-content:space-around!important;gap:5px!important;padding-left:12px!important;padding-right:12px!important}
+  .mc-mobile-tab{flex:1 1 25%!important}
+  .mc-mobile-tab-icon{font-size:20px!important}
+  .mc-mobile-more-backdrop{display:block;position:fixed;inset:0;z-index:10029;background:rgba(38,27,20,.34);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+  .mc-mobile-more-backdrop.open{opacity:1;visibility:visible}
+  .mc-mobile-more-panel{display:block;position:fixed;left:0;right:0;bottom:0;z-index:10030;box-sizing:border-box;padding:9px 18px calc(20px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fffdf9;box-shadow:0 -12px 40px rgba(52,34,22,.18);transform:translateY(105%);visibility:hidden;transition:transform .24s ease,visibility .24s;max-height:min(78vh,680px);overflow:auto}
+  .mc-mobile-more-panel.open{transform:translateY(0);visibility:visible}
+  .mc-mobile-more-handle{width:38px;height:4px;border-radius:9px;background:#e7d9cc;margin:0 auto 13px}
+  .mc-mobile-more-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+  .mc-mobile-more-heading strong{display:block;font-size:20px;color:#3e2a1e}
+  .mc-mobile-more-heading small{display:block;font-size:11px;color:#8b7869;margin-top:3px}
+  .mc-mobile-more-heading>button{width:34px;height:34px;border:0;border-radius:50%;background:#f7eee6;color:#76543c;font-size:23px;line-height:1}
+  .mc-mobile-more-group{margin:0 0 13px}
+  .mc-mobile-more-label{display:block;margin:0 0 6px 3px;font-size:9px;letter-spacing:1.3px;font-weight:850;color:#a28c79}
+  .mc-mobile-more-group>button{width:100%;display:flex;align-items:center;gap:12px;padding:11px 10px;border:0;border-bottom:1px solid #f1e9e1;background:transparent;text-align:left;color:#614735;min-height:55px}
+  .mc-mobile-more-group>button>span:first-child{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:#fff1e5;color:#b65c2b;font-size:18px;font-weight:750}
+  .mc-mobile-more-group>button>span:nth-child(2){display:block;min-width:0;flex:1}
+  .mc-mobile-more-group>button b{display:block;font-size:13px;color:#493326}
+  .mc-mobile-more-group>button small{display:block;font-size:10px;color:#968476;margin-top:3px}
+  .mc-mobile-more-group>button i{font-style:normal;font-size:21px;color:#b09a88}
+  body.mc-mobile-more-open{overflow:hidden!important}
+}
+</style>
 </head>
 <body>
 <div aria-labelledby="auth-title" aria-modal="true" class="auth-overlay" id="auth-overlay" role="dialog">
@@ -3226,6 +3300,29 @@ th { font-size: 11px !important; font-weight: 600 !important; white-space: nowra
 </button>
 </div>
 </aside>
+
+<nav class="mc-mobile-tabbar" id="mc-mobile-tabbar" aria-label="Mobile navigation">
+  <button type="button" class="mc-mobile-tab active" data-mobile-tab="home" onclick="mcMobileNavigate('dashboard-page','Dashboard','Your café overview')"><span class="mc-mobile-tab-icon">⌂</span><span>Home</span></button>
+  <button type="button" class="mc-mobile-tab" data-mobile-tab="sales" onclick="mcMobileNavigate('orders-page','Orders','Select products, manage today’s orders, and create new orders')"><span class="mc-mobile-tab-icon">▣</span><span>Sales</span></button>
+  <button type="button" class="mc-mobile-tab" data-mobile-tab="inventory" onclick="mcMobileNavigate('inventory-page','Inventory','Manage stock, equipment, and purchases')"><span class="mc-mobile-tab-icon">▤</span><span>Inventory</span></button>
+  <button type="button" class="mc-mobile-tab" data-mobile-tab="more" aria-expanded="false" aria-controls="mc-mobile-more-panel" onclick="mcMobileToggleMore()"><span class="mc-mobile-tab-icon">•••</span><span>More</span></button>
+</nav>
+<div class="mc-mobile-more-backdrop" id="mc-mobile-more-backdrop" onclick="mcMobileCloseMore()" aria-hidden="true"></div>
+<section class="mc-mobile-more-panel" id="mc-mobile-more-panel" aria-label="More sections" aria-hidden="true">
+  <div class="mc-mobile-more-handle"></div>
+  <div class="mc-mobile-more-heading"><div><strong>More</strong><small>Menu management and other sections</small></div><button type="button" aria-label="Close menu" onclick="mcMobileCloseMore()">×</button></div>
+  <div class="mc-mobile-more-group"><span class="mc-mobile-more-label">SALES</span>
+    <button type="button" onclick="mcMobileNavigate('order-history-page','Orders','Manage orders and review order history')"><span>◷</span><span><b>Order History</b><small>Review and manage past orders</small></span><i>›</i></button>
+  </div>
+  <div class="mc-mobile-more-group"><span class="mc-mobile-more-label">MENU &amp; RECIPES</span>
+    <button type="button" onclick="mcMobileNavigate('margins-page','Margins &amp; Recipes','Track menu item profitability and build detailed recipe cost breakdowns')"><span>▤</span><span><b>Margins &amp; Recipes</b><small>Products, recipes and profitability</small></span><i>›</i></button>
+    <button type="button" onclick="mcMobileNavigate('product-options-page','Product Options','Manage option groups, drink add-ons, and ingredient stock mapping')"><span>＋</span><span><b>Product Options</b><small>Options, add-ons and stock mapping</small></span><i>›</i></button>
+  </div>
+  <div class="mc-mobile-more-group"><span class="mc-mobile-more-label">BUSINESS</span>
+    <button type="button" onclick="mcMobileNavigate('reports-page','Reports','Review sales performance and reports')"><span>▥</span><span><b>Reports</b><small>Sales trends and product performance</small></span><i>›</i></button>
+    <button type="button" onclick="mcMobileNavigate('settings-page','Settings','Manage your café and system preferences')"><span>⚙</span><span><b>Settings</b><small>Café and system preferences</small></span><i>›</i></button>
+  </div>
+</section>
 <div class="app-content">
 <header class="app-header">
 <h2 id="page-title">Sell Summary</h2>
@@ -11924,6 +12021,60 @@ document.addEventListener('click', function(event) {
 @media(max-width:900px){#margins-page .mc-margin-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#margins-page .mc-margin-intro{align-items:flex-start}#margins-page .mc-margin-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#margins-page .mc-margin-overview-card{padding:9px;gap:8px}#margins-page .mc-margin-overview-icon{width:30px;height:30px;flex-basis:30px}#margins-page .mc-margin-overview-card strong{font-size:16px}#margins-page .mc-margin-toolbar>*{flex:1 1 100%}#margins-page .mc-margin-toolbar select{width:100%}#margins-page .mc-margin-channel-guide .mc-margin-live-count{margin-left:0}}
 </style>
+
+
+<script id="mansion-mobile-navigation-v97">
+function mcMobileTabForPage(pageId){
+  if(pageId==='dashboard-page') return 'home';
+  if(pageId==='orders-page'||pageId==='order-history-page') return 'sales';
+  if(pageId==='inventory-page') return 'inventory';
+  return 'more';
+}
+function mcMobileSetActive(pageId){
+  var active=mcMobileTabForPage(pageId);
+  document.querySelectorAll('.mc-mobile-tab').forEach(function(tab){
+    var isActive=tab.getAttribute('data-mobile-tab')===active;
+    tab.classList.toggle('active',isActive);
+    if(tab.hasAttribute('aria-expanded')) tab.setAttribute('aria-expanded','false');
+  });
+}
+function mcMobileNavigate(pageId,title,subtitle){
+  if(typeof showPage==='function') showPage(pageId,title,subtitle);
+  mcMobileSetActive(pageId);
+  mcMobileCloseMore();
+  window.scrollTo({top:0,behavior:'auto'});
+}
+function mcMobileToggleMore(){
+  var panel=document.getElementById('mc-mobile-more-panel');
+  var backdrop=document.getElementById('mc-mobile-more-backdrop');
+  var button=document.querySelector('.mc-mobile-tab[data-mobile-tab="more"]');
+  if(!panel||!backdrop) return;
+  var open=!panel.classList.contains('open');
+  panel.classList.toggle('open',open);
+  backdrop.classList.toggle('open',open);
+  panel.setAttribute('aria-hidden',open?'false':'true');
+  if(button) button.setAttribute('aria-expanded',open?'true':'false');
+  document.body.classList.toggle('mc-mobile-more-open',open);
+}
+function mcMobileCloseMore(){
+  var panel=document.getElementById('mc-mobile-more-panel');
+  var backdrop=document.getElementById('mc-mobile-more-backdrop');
+  var button=document.querySelector('.mc-mobile-tab[data-mobile-tab="more"]');
+  if(panel){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');}
+  if(backdrop) backdrop.classList.remove('open');
+  if(button) button.setAttribute('aria-expanded','false');
+  document.body.classList.remove('mc-mobile-more-open');
+}
+document.addEventListener('DOMContentLoaded',function(){
+  document.addEventListener('click',function(event){
+    var pageButton=event.target.closest('.nav-button[data-page],.mc-nav-submenu [data-page]');
+    if(!pageButton) return;
+    var page=pageButton.getAttribute('data-page');
+    mcMobileSetActive(page);
+  },true);
+  document.addEventListener('keydown',function(event){if(event.key==='Escape') mcMobileCloseMore();});
+});
+</script>
 
 </body>
 </html>
