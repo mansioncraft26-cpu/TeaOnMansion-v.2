@@ -3339,7 +3339,12 @@ th { font-size: 11px !important; font-weight: 600 !important; white-space: nowra
 <p>Here's today's overview at Mansion.craft</p>
 </div>
 </div>
-<div class="dashboard-welcome-tools dashboard-filter-tools">
+</div>
+<div class="dashboard-mobile-sales-heading">
+<h2>Sales overview</h2>
+<button class="dashboard-export-button" onclick="exportSellSummaryCSV()" type="button">↓ Export CSV</button>
+</div>
+<div class="dashboard-welcome-tools dashboard-filter-tools dashboard-mobile-period-compact">
 <div class="dashboard-period-group dashboard-period-pills" role="group" aria-label="Reporting period">
 <span class="dashboard-filter-label">Reporting period</span>
 <div class="dashboard-period-options">
@@ -3356,8 +3361,6 @@ th { font-size: 11px !important; font-weight: 600 !important; white-space: nowra
 <div class="dashboard-custom-range" id="dashboard-custom-range" hidden>
 <label>From<input id="dashboard-date-start" type="date" onchange="onDashboardPeriodChange()"></label>
 <label>To<input id="dashboard-date-end" type="date" onchange="onDashboardPeriodChange()"></label>
-</div>
-<button class="dashboard-export-button" onclick="exportSellSummaryCSV()" type="button">↓ Export CSV</button>
 </div>
 </div>
 <p class="dashboard-period-caption" id="dashboard-period-caption">All recorded sales since opening day, excluding cancelled/refunded orders.</p>
@@ -12075,6 +12078,31 @@ document.addEventListener('DOMContentLoaded',function(){
   document.addEventListener('keydown',function(event){if(event.key==='Escape') mcMobileCloseMore();});
 });
 </script>
+
+
+<style id="mansion-mobile-dashboard-compact-v98">
+.dashboard-mobile-sales-heading{display:none}
+@media(max-width:700px){
+  #dashboard-page .dashboard-welcome{display:block!important;margin-bottom:13px!important}
+  #dashboard-page .dashboard-mobile-sales-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0 0 7px!important}
+  #dashboard-page .dashboard-mobile-sales-heading h2{margin:0!important;font-size:19px!important;line-height:1.2!important;font-weight:850!important;color:var(--mc-brown,#49372b)!important}
+  #dashboard-page .dashboard-mobile-sales-heading .dashboard-export-button{width:auto!important;min-height:30px!important;height:30px!important;padding:0 10px!important;border-radius:9px!important;font-size:10px!important;flex:0 0 auto!important}
+  #dashboard-page .dashboard-mobile-period-compact{display:block!important;width:100%!important;margin:0 0 7px!important;padding:8px 9px!important;border:1px solid var(--mc-border,#eadbca)!important;border-radius:10px!important;background:#fffaf5!important;box-sizing:border-box!important}
+  #dashboard-page .dashboard-mobile-period-compact .dashboard-period-group{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;width:100%!important}
+  #dashboard-page .dashboard-mobile-period-compact .dashboard-filter-label{display:block!important;margin:0!important;font-size:10px!important;line-height:1.2!important;font-weight:750!important;color:var(--mc-muted,#8b796b)!important}
+  #dashboard-page .dashboard-mobile-period-compact .dashboard-period-options{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;width:100%!important;padding:3px!important;border-radius:8px!important;background:#f6eee6!important;box-sizing:border-box!important}
+  #dashboard-page .dashboard-mobile-period-compact .dashboard-period-chip{min-width:0!important;min-height:27px!important;height:27px!important;padding:3px 1px!important;border-radius:6px!important;font-size:9px!important;line-height:1.1!important;white-space:normal!important;word-break:normal!important}
+  #dashboard-page .dashboard-mobile-period-compact .dashboard-custom-range{display:flex!important;gap:6px!important;margin-top:7px!important}
+  #dashboard-page .dashboard-mobile-period-compact .dashboard-custom-range[hidden]{display:none!important}
+  #dashboard-page .dashboard-period-caption{display:none!important}
+  #dashboard-page .dashboard-kpi-grid{margin-top:9px!important}
+}
+@media(max-width:380px){
+  #dashboard-page .dashboard-mobile-period-compact{padding:7px!important}
+  #dashboard-page .dashboard-mobile-period-compact .dashboard-period-chip{font-size:8px!important;letter-spacing:-.1px!important}
+  #dashboard-page .dashboard-mobile-sales-heading h2{font-size:18px!important}
+}
+</style>
 
 </body>
 </html>
