@@ -3238,6 +3238,125 @@ th { font-size: 11px !important; font-weight: 600 !important; white-space: nowra
   body.mc-mobile-more-open{overflow:hidden!important}
 }
 </style>
+<style id="mansion-responsive-overhaul-v100">
+/* ==========================================================
+   Mansion.craft POS — responsive layout system v100
+   Desktop / iPad / iPhone: layout-only overrides; app logic untouched.
+   ========================================================== */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;min-width:320px;max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;min-width:320px;max-width:100%;margin:0;overflow-x:hidden}
+.app-shell{width:100%;min-width:0;max-width:100%;grid-template-columns:236px minmax(0,1fr)!important;align-items:start}
+.app-shell>.sidebar{min-width:0;max-width:236px}
+.app-content,.page-content,.page,.section{min-width:0;max-width:100%}
+.page-content{width:100%;margin-inline:auto}
+img,svg,video,canvas{max-width:100%}
+button,input,select,textarea{max-width:100%;font:inherit}
+#orders-page .order-workspace-section,#orders-page .add-order-layout,#orders-page .order-menu-pane,#orders-page .order-details-pane{min-width:0;max-width:100%}
+#orders-page #products .product{min-width:0;max-width:100%;height:100%}
+#orders-page #products .product-card-content{min-width:0;display:flex;flex:1 1 auto;flex-direction:column;align-items:stretch}
+#orders-page #products .product-card-content .price{display:block;white-space:normal}
+#orders-page #products .product-card-content .add-button{width:100%;min-width:0;white-space:normal}
+
+/* Laptop and medium desktop */
+@media (min-width:1101px) and (max-width:1450px){
+ .app-shell{grid-template-columns:220px minmax(0,1fr)!important}
+ .app-shell>.sidebar{max-width:220px}
+ .page-content{padding:22px 24px 36px!important}
+ #orders-page .add-order-layout{grid-template-columns:minmax(0,1.25fr) minmax(310px,.85fr)!important}
+ #orders-page #products{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+}
+
+/* iPad landscape and tablet */
+@media (min-width:701px) and (max-width:1100px){
+ .app-shell{grid-template-columns:76px minmax(0,1fr)!important;width:100%!important}
+ .app-shell>.sidebar{width:76px!important;max-width:76px!important;min-width:76px!important;padding:14px 8px!important;overflow-x:hidden!important}
+ .app-shell>.sidebar .brand{padding:4px 0 14px!important;text-align:center!important}
+ .app-shell>.sidebar .brand h1{font-size:0!important;line-height:0!important}
+ .app-shell>.sidebar .brand h1:after{content:"M";font-family:Georgia,serif;font-size:25px;line-height:1;color:#a94e20}
+ .app-shell>.sidebar .brand p,.app-shell>.sidebar .sidebar-label,.app-shell>.sidebar .nav-label,.app-shell>.sidebar .mc-nav-group-label,.app-shell>.sidebar .sidebar-toggle-label{display:none!important}
+ .app-shell>.sidebar .sidebar-toggle{display:none!important}
+ .app-shell>.sidebar .mc-sidebar-navigation{align-items:stretch!important}
+ .app-shell>.sidebar .nav-button,.app-shell>.sidebar .mc-nav-group-toggle{justify-content:center!important;width:100%!important;min-width:0!important;padding:11px 4px!important}
+ .app-shell>.sidebar .mc-nav-group{min-width:0!important}
+ .app-content{min-width:0!important;width:100%!important}
+ .page-content{padding:18px 20px 30px!important}
+ #orders-page .order-workspace-section{margin:0!important}
+ #orders-page .ordering-redesign-header{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:16px!important;padding:18px 20px!important}
+ #orders-page .ordering-heading-copy h2{font-size:clamp(25px,3vw,32px)!important}
+ #orders-page .ordering-source-control{min-width:0!important;width:min(360px,42vw)!important;gap:6px!important}
+ #orders-page .ordering-source-btn{min-width:0!important;padding:9px 8px!important}
+ #orders-page .add-order-layout{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(285px,.85fr)!important;gap:0!important;min-height:0!important}
+ #orders-page .order-menu-pane{padding:16px!important;overflow:visible!important}
+ #orders-page .order-menu-filter-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important}
+ #orders-page .order-menu-filter-row #order-menu-categories{width:100%!important;max-width:100%!important;overflow-x:auto!important}
+ #orders-page .order-menu-filter-row #order-menu-search{width:100%!important;max-width:none!important;flex:0 0 42px!important}
+ #orders-page #products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #orders-page #products .product-card-image{width:100%!important;height:auto!important;aspect-ratio:4/3!important;object-fit:cover!important}
+ #orders-page #products .product-card-content{padding:10px!important;gap:6px!important}
+ #orders-page #products .product-card-content h3{font-size:13px!important;line-height:1.3!important}
+ #orders-page .order-details-pane{position:sticky!important;top:12px!important;align-self:start!important;max-height:calc(100vh - 24px)!important;overflow-y:auto!important;padding:15px!important}
+}
+
+/* iPhone and narrow mobile: single column, no desktop remnants */
+@media (max-width:700px){
+ html,body{width:100%!important;min-width:320px!important;max-width:100%!important;overflow-x:hidden!important}
+ .app-shell,.app-shell.sidebar-expanded,.app-shell.sidebar-collapsed{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;grid-template-columns:minmax(0,1fr)!important;margin:0!important;padding:0!important;overflow:visible!important}
+ .app-shell>.sidebar{display:none!important;width:0!important;min-width:0!important;max-width:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important}
+ .app-content{display:block!important;position:relative!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0 0 calc(88px + env(safe-area-inset-bottom))!important;overflow:visible!important}
+ .app-content>.app-header{display:none!important}
+ .page-content{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:12px 14px calc(24px + env(safe-area-inset-bottom))!important;overflow:visible!important}
+ .page,.page.active{width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important;overflow:visible!important}
+ .section,.inventory-panel{width:100%!important;min-width:0!important;max-width:100%!important}
+ .mc-mobile-tabbar{position:fixed!important;display:flex!important;left:0!important;right:0!important;bottom:0!important;z-index:10080!important;width:100%!important;min-width:0!important;min-height:66px!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;align-items:center!important;justify-content:space-around!important;gap:4px!important;background:rgba(255,253,250,.98)!important;border-top:1px solid #eadfd4!important;box-shadow:0 -4px 18px rgba(74,48,30,.08)!important;backdrop-filter:blur(14px)!important}
+ .mc-mobile-tab{display:flex!important;flex:1 1 25%!important;min-width:0!important;max-width:none!important;height:48px!important;margin:0!important;padding:4px 1px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;font-size:10px!important;line-height:1.1!important;white-space:nowrap!important}
+ .mc-mobile-tab-icon{font-size:20px!important;line-height:22px!important}
+ #orders-page{width:100%!important;min-width:0!important;max-width:100%!important;padding:0!important;margin:0!important;overflow:visible!important}
+ #orders-page .order-workspace-section{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important;border-radius:16px!important;overflow:visible!important}
+ #orders-page .ordering-redesign-header{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:12px!important;width:100%!important;min-width:0!important;padding:16px 14px 14px!important;box-sizing:border-box!important}
+ #orders-page .ordering-heading-copy{width:100%!important;min-width:0!important}
+ #orders-page .ordering-heading-copy .eyebrow{font-size:9px!important;letter-spacing:.14em!important;line-height:1.4!important}
+ #orders-page .ordering-heading-copy h2{margin:3px 0 4px!important;font-size:clamp(26px,7vw,32px)!important;line-height:1.08!important}
+ #orders-page .ordering-heading-copy p{max-width:100%!important;margin:0!important;font-size:12px!important;line-height:1.4!important;overflow-wrap:anywhere!important}
+ #orders-page .ordering-source-control{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important}
+ #orders-page .ordering-source-btn{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:100%!important;min-width:0!important;min-height:42px!important;padding:7px 4px!important;border-radius:11px!important;font-size:clamp(10px,2.8vw,12px)!important;white-space:nowrap!important}
+ #orders-page .ordering-source-btn .source-icon{display:inline-grid!important;place-items:center!important;width:22px!important;height:22px!important;flex:0 0 22px!important;margin:0!important;font-size:12px!important}
+ #orders-page .ordering-source-btn small{display:none!important}
+ #orders-page .add-order-layout{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:0!important;margin:0!important;overflow:visible!important}
+ #orders-page .order-menu-pane{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:12px 12px 18px!important;border:0!important;border-bottom:1px solid #efdfd1!important;overflow:visible!important}
+ #orders-page .order-menu-heading{display:none!important}
+ #orders-page .order-menu-filter-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:9px!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0 0 12px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;overflow:visible!important}
+ #orders-page .order-menu-filter-row #order-menu-search{display:block!important;order:0!important;flex:0 0 44px!important;width:100%!important;min-width:0!important;max-width:100%!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0 12px!important;box-sizing:border-box!important;border:1px solid #e9d3c1!important;border-radius:11px!important;background:#fffdfb!important;font-size:14px!important}
+ #orders-page .order-menu-filter-row #order-menu-categories{display:flex!important;order:1!important;flex:0 0 auto!important;flex-flow:row nowrap!important;align-items:center!important;gap:7px!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:1px 1px 5px!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;box-sizing:border-box!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important}
+ #orders-page .order-menu-filter-row #order-menu-categories::-webkit-scrollbar{display:none!important}
+ #orders-page .order-menu-filter-row #order-menu-categories .order-menu-category-btn{display:inline-flex!important;flex:0 0 auto!important;min-width:max-content!important;min-height:36px!important;padding:8px 13px!important;font-size:12px!important;white-space:nowrap!important}
+ #orders-page #products{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:10px!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important}
+ #orders-page #products .product{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;min-width:0!important;max-width:100%!important;height:100%!important;margin:0!important;padding:7px!important;overflow:hidden!important;border-radius:13px!important;box-sizing:border-box!important}
+ #orders-page #products .product-card-image,#orders-page #products .product-card-image-empty{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:4/3!important;object-fit:cover!important;padding:0!important;border-radius:9px!important;box-sizing:border-box!important}
+ #orders-page #products .product-card-content{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:5px!important;width:100%!important;min-width:0!important;margin:0!important;padding:9px 3px 3px!important;box-sizing:border-box!important}
+ #orders-page #products .product-card-content h3{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;min-height:2.6em!important;margin:0!important;overflow:hidden!important;font-size:13px!important;line-height:1.3!important;overflow-wrap:anywhere!important}
+ #orders-page #products .product-card-content .category{display:block!important;min-height:1.2em!important;margin:0!important;font-size:10px!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+ #orders-page #products .product-card-content .price{display:block!important;position:static!important;width:100%!important;min-width:0!important;margin:4px 0 3px!important;font-size:16px!important;line-height:1.2!important;font-weight:750!important;white-space:nowrap!important}
+ #orders-page #products .product-card-content .add-button{display:flex!important;position:static!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;min-height:38px!important;height:auto!important;margin: auto 0 0!important;padding:8px 4px!important;border:1px solid #e97843!important;border-radius:9px!important;background:#fff8f2!important;color:#bd4b1e!important;font-size:11px!important;line-height:1.15!important;white-space:normal!important;box-shadow:none!important}
+ #orders-page .order-details-pane{position:static!important;display:flex!important;width:100%!important;min-width:0!important;max-width:100%!important;max-height:none!important;height:auto!important;margin:0!important;padding:14px 12px!important;overflow:visible!important;border:0!important;border-radius:0 0 14px 14px!important;box-sizing:border-box!important}
+ #orders-page{padding-bottom:calc(90px + env(safe-area-inset-bottom))!important}
+ .mc-mobile-more-panel{max-height:calc(85dvh - env(safe-area-inset-bottom))!important;overflow-y:auto!important}
+}
+
+@media(max-width:390px){
+ .page-content{padding-left:10px!important;padding-right:10px!important}
+ #orders-page .ordering-redesign-header{padding:14px 11px 12px!important}
+ #orders-page .order-menu-pane{padding-left:9px!important;padding-right:9px!important}
+ #orders-page #products{gap:8px!important}
+ #orders-page #products .product{padding:6px!important}
+ #orders-page #products .product-card-content h3{font-size:12px!important}
+ #orders-page #products .product-card-content .add-button{font-size:10px!important}
+}
+
+/* Respect reduced motion and avoid accidental horizontal scrolling in data-heavy tables. */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+</style>
 </head>
 <body>
 <div aria-labelledby="auth-title" aria-modal="true" class="auth-overlay" id="auth-overlay" role="dialog">
