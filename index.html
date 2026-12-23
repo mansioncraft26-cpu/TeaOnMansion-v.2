@@ -3667,11 +3667,11 @@ button,input,select,textarea{max-width:100%;font:inherit}
 </section>
 <section class="page" id="inventory-page">
 <section class="section" id="inventory-section">
-<div class="orders-header"><div><div class="stat-label">MANSION.CRAFT · INVENTORY</div><h2>Inventory</h2><p>Manage ingredients, stock levels, categories, and restocks in one workspace.</p></div></div>
+<div class="orders-header"><div><h2>Inventory</h2><p>Stock levels and restocks</p></div></div>
 <div aria-label="Inventory sections" class="inventory-tabs" role="tablist">
-<button class="inventory-tab active" id="inventory-tab-stock" onclick="switchInventoryTab('stock')" type="button">Stock Levels</button>
+<button class="inventory-tab active" id="inventory-tab-stock" onclick="switchInventoryTab('stock')" type="button">Stock</button>
 <button class="inventory-tab" id="inventory-tab-equipment" onclick="switchInventoryTab('equipment')" type="button">Equipment</button>
-<button class="inventory-tab" id="inventory-tab-purchases" onclick="switchInventoryTab('purchases')" type="button">Purchase History</button>
+<button class="inventory-tab" id="inventory-tab-purchases" onclick="switchInventoryTab('purchases')" type="button">Purchases</button>
 </div>
 <div id="inventory-stock-workspace">
 <div id="inventory-summary">Loading inventory...</div>
@@ -3708,6 +3708,7 @@ button,input,select,textarea{max-width:100%;font:inherit}
 </table>
 </div>
 </section>
+<div class="inv-backdrop" id="inv-backdrop" onclick="closeIngredientPanel()"></div>
 <section class="inventory-panel ingredient-detail-panel" id="ingredient-detail-panel">
 <div class="ingredient-empty-state" id="ingredient-empty-state">
 <div class="ingredient-empty-icon"><svg class="mi" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sparkle"/></svg></div>
@@ -3720,7 +3721,7 @@ button,input,select,textarea{max-width:100%;font:inherit}
 <div><div class="stat-label">INGREDIENT DETAILS</div><h3 id="ingredient-detail-name" style="margin:5px 0"></h3><p class="placeholder-note" id="ingredient-detail-meta" style="margin:0"></p></div>
 <span class="ingredient-detail-status" id="ingredient-detail-status"></span>
 </div>
-<div class="ingredient-detail-stock" id="ingredient-detail-stock"></div><div class="ingredient-action-grid"><button class="ingredient-action-card purchase" onclick="showIngredientAction('purchase')" type="button"><strong>Record Purchase / Restock</strong><small>Add stock and purchase cost</small></button><button class="ingredient-action-card usage" onclick="showIngredientAction('usage')" type="button"><strong>Record Ingredient Usage</strong><small>Test drinks, waste, staff use</small></button><button class="ingredient-action-card adjust" onclick="showIngredientAction('adjust')" type="button"><strong>Adjust Stock</strong><small>Correct current quantity</small></button></div><div class="ingredient-edit-toolbar"><button class="refresh-orders-button" onclick="showIngredientAction('edit')" type="button">Edit ingredient details</button></div><details class="ingredient-category-manager"><summary>Manage ingredient categories</summary><p class="placeholder-note">Add or rename categories. Category selection is available when editing an ingredient.</p><form id="category-form" onsubmit="saveIngredientCategory(event)">
+<div class="ingredient-detail-stock" id="ingredient-detail-stock"></div><div class="ingredient-action-grid"><button class="ingredient-action-card purchase" onclick="showIngredientAction('purchase')" type="button"><strong>Restock</strong></button><button class="ingredient-action-card usage" onclick="showIngredientAction('usage')" type="button"><strong>Use</strong></button><button class="ingredient-action-card adjust" onclick="showIngredientAction('adjust')" type="button"><strong>Adjust</strong></button></div><div class="ingredient-edit-toolbar"><button class="refresh-orders-button" onclick="showIngredientAction('edit')" type="button">Edit ingredient details</button></div><details class="ingredient-category-manager"><summary>Manage ingredient categories</summary><p class="placeholder-note">Add or rename categories. Category selection is available when editing an ingredient.</p><form id="category-form" onsubmit="saveIngredientCategory(event)">
 <label for="category-action">Action</label><select id="category-action" onchange="toggleCategoryRename()"><option value="add">Add new category</option><option value="rename">Rename category</option></select>
 <div id="rename-category-wrap" style="display:none"><label for="category-existing">Category to rename</label><select id="category-existing"></select></div>
 <label for="category-name">Category name</label><input id="category-name" maxlength="80" placeholder="e.g. Matcha &amp; Tea" required=""/>
@@ -3869,28 +3870,28 @@ button,input,select,textarea{max-width:100%;font:inherit}
 <div class="section mc-recipes-page">
   <div class="orders-header mc-recipes-header">
     <div>
-      <div class="stat-label">MANSION.CRAFT · MENU COSTING</div>
       <h2>Margins &amp; Recipes</h2>
-      <p>Manage menu products, ingredient recipes, and profitability.</p>
+      <p>Menu costing and profitability</p>
     </div>
-    <button class="refresh-orders-button" onclick="loadMarginsAndRecipes()"><svg class="mi" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-refresh"/></svg> Refresh</button>
+    <button class="refresh-orders-button mg-refresh" type="button" title="Refresh" aria-label="Refresh" onclick="loadMarginsAndRecipes()"><svg class="mi" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-refresh"/></svg></button>
   </div>
 
   <div class="stat-grid mc-recipes-stats">
-    <div class="stat-card"><div class="stat-label">Products with recipes</div><div class="stat-value" id="margin-recipe-count">—</div></div>
-    <div class="stat-card"><div class="stat-label">Average estimated margin after fees</div><div class="stat-value" id="margin-average">—</div></div>
+    <div class="stat-card"><div class="stat-label">With recipes</div><div class="stat-value" id="margin-recipe-count">—</div></div>
+    <div class="stat-card"><div class="stat-label">Avg margin after fees</div><div class="stat-value" id="margin-average">—</div></div>
     <div class="stat-card"><div class="stat-label">Cost coverage</div><div class="stat-value" id="margin-coverage">Loading…</div></div>
     <div class="stat-card mc-low-margin-stat"><div class="stat-label">Low-margin items</div><div class="stat-value" id="mc-low-margin-count">—</div></div>
   </div>
 
   <div class="mc-recipes-tabs" role="tablist" aria-label="Margins and recipes sections">
-    <button class="mc-recipes-tab active" type="button" data-mc-tab="products" onclick="switchMarginWorkspaceTab('products')"><svg class="mi" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-cup"/></svg> Products (Menu)</button>
-    <button class="mc-recipes-tab" type="button" data-mc-tab="recipes" onclick="switchMarginWorkspaceTab('recipes')"><svg class="mi" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-recipe"/></svg> Recipes &amp; Ingredients</button>
+    <button class="mc-recipes-tab active" type="button" data-mc-tab="products" onclick="switchMarginWorkspaceTab('products')"><svg class="mi" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-cup"/></svg> Menu</button>
+    <button class="mc-recipes-tab" type="button" data-mc-tab="recipes" onclick="switchMarginWorkspaceTab('recipes')"><svg class="mi" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-recipe"/></svg> Recipes</button>
     <button class="mc-recipes-tab" type="button" data-mc-tab="margins" onclick="switchMarginWorkspaceTab('margins')"><svg class="mi" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chart"/></svg> Margin Table</button>
     <button class="mc-recipes-tab" type="button" data-mc-tab="settings" onclick="switchMarginWorkspaceTab('settings')"><svg class="mi" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-settings"/></svg> Settings</button>
   </div>
 
   <div class="mc-workspace-panel" data-mc-panel="products">
+  <div class="mg-backdrop" id="mg-backdrop" onclick="closeMarginSheet()"></div>
     <div class="mc-products-layout">
       <div class="mc-products-browser">
         <div class="mc-panel-heading"><div><h3>Products (Menu)</h3><span id="mc-product-count" class="mc-item-count">Loading products…</span></div><button class="checkout-button mc-add-product" type="button" onclick="startNewMarginProduct()"><svg class="mi" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg> Add Product</button></div>
@@ -13208,6 +13209,393 @@ body #dashboard-page #monthly-report-details td{font-size:12px!important;border-
  var panel=document.getElementById('order-detail-panel');
  if(panel)panel.addEventListener('click',function(e){if(stacked()&&e.clientY-panel.getBoundingClientRect().top<30)closeOrderDetailSheet()});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeOrderDetailSheet()});
+})();
+</script>
+<style id="mansion-inventory-v121">
+/* header */
+#inventory-page#inventory-page#inventory-page #inventory-section>.orders-header{display:flex!important;align-items:center!important;gap:10px!important;margin:0 0 4px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#inventory-page#inventory-page#inventory-page #inventory-section>.orders-header>div:first-child{min-width:0;flex:1}
+#inventory-page#inventory-page#inventory-page #inventory-section>.orders-header h2{font-family:inherit!important;font-size:22px!important;font-weight:800!important;color:#3a2a20!important;margin:0!important;line-height:1.2!important;letter-spacing:-.02em}
+#inventory-page#inventory-page#inventory-page #inventory-section>.orders-header p{margin:2px 0 0!important;font-size:12px!important;color:#8b796d!important}
+#inventory-page#inventory-page#inventory-page .ingredient-header-actions{margin:0 0 0 auto!important;display:flex!important;flex:none!important;width:auto!important;max-width:none!important;padding:0!important}
+#inventory-page#inventory-page#inventory-page .ingredient-header-actions .checkout-button{width:auto!important;min-height:0!important;height:36px!important;padding:0 14px!important;border-radius:12px!important;background:#ea5412!important;border:0!important;box-shadow:none!important;color:#fff!important;font-size:13px!important;font-weight:700!important;display:inline-flex!important;align-items:center;gap:6px}
+#inventory-page#inventory-page#inventory-page .ingredient-header-actions .mi{width:15px;height:15px}
+#inventory-page#inventory-page#inventory-page .l-short{display:none}
+/* tabs */
+#inventory-page#inventory-page#inventory-page .inventory-tabs{display:flex!important;gap:4px!important;width:max-content!important;max-width:100%!important;margin:12px 0!important;padding:4px!important;background:#fff!important;border:1px solid #ecdcc9!important;border-radius:999px!important;box-shadow:none!important}
+#inventory-page#inventory-page#inventory-page .inventory-tab{min-height:0!important;height:auto!important;padding:7px 14px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#8b796d!important;font-size:13px!important;font-weight:700!important;box-shadow:none!important;margin:0!important}
+#inventory-page#inventory-page#inventory-page .inventory-tab::before,#inventory-page#inventory-page#inventory-page .inventory-tab::after{display:none!important}
+#inventory-page#inventory-page#inventory-page .inventory-tab.active{background:#ea5412!important;color:#fff!important}
+/* stats */
+#inventory-page#inventory-page#inventory-page #inventory-summary{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;margin:0 0 14px!important;padding:12px 0!important;background:#fff!important;border:1px solid #ecdcc9!important;border-radius:20px!important;box-shadow:none!important;font-size:13px;color:#8b796d}
+#inventory-page#inventory-page#inventory-page .inventory-stat-card,#inventory-page#inventory-page#inventory-page .inventory-stat-card:nth-child(n){display:block!important;min-height:0!important;margin:0!important;padding:2px 18px!important;background:none!important;border:0!important;border-left:1px solid #ecdcc9!important;border-radius:0!important;box-shadow:none!important}
+#inventory-page#inventory-page#inventory-page .inventory-stat-card:first-child{border-left:0!important}
+#inventory-page#inventory-page#inventory-page .inventory-stat-icon{display:none!important}
+#inventory-page#inventory-page#inventory-page .inventory-stat-card strong{display:block!important;font-size:24px!important;line-height:1.2!important;color:#3a2a20!important;font-weight:800!important}
+#inventory-page#inventory-page#inventory-page .inventory-stat-card small{display:block!important;font-size:12px!important;color:#8b796d!important;font-weight:500!important;margin:0!important}
+#inventory-page#inventory-page#inventory-page .inventory-stat-card.low-stock strong{color:#a94318!important}
+#inventory-page#inventory-page#inventory-page .inventory-stat-card.out-stock strong{color:#c0392b!important}
+/* layout */
+#inventory-page#inventory-page#inventory-page .ingredient-browser-layout{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;gap:14px!important;margin-top:0!important;align-items:start!important}
+#inventory-page#inventory-page#inventory-page .ingredient-browser-layout.inv-none{grid-template-columns:minmax(0,1fr)!important}
+#inventory-page#inventory-page#inventory-page .inv-none .ingredient-detail-panel{display:none!important}
+#inventory-page#inventory-page#inventory-page .ingredient-list-panel,#inventory-page#inventory-page#inventory-page .ingredient-detail-panel{background:#fff!important;border:1px solid #ecdcc9!important;border-radius:20px!important;box-shadow:none!important;padding:14px!important;margin:0!important;transform:none;filter:none}
+#inventory-page#inventory-page#inventory-page .ingredient-detail-panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
+#inventory-page#inventory-page#inventory-page .ingredient-list-heading{display:none!important}
+#inventory-page#inventory-page#inventory-page .ingredient-empty-state{display:none!important}
+#inventory-page#inventory-page#inventory-page .inv-backdrop{display:none}
+/* filter */
+#inventory-page#inventory-page#inventory-page .ing-filter{margin:0 0 6px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+/* list */
+#inventory-page#inventory-page#inventory-page .ingredient-list-scroll{margin:4px 0 0!important;border:0!important;border-radius:0!important;max-height:calc(100vh - 340px)!important;min-height:240px;background:none!important}
+#inventory-page#inventory-page#inventory-page .ingredient-browser-table{width:100%!important;min-width:0!important;border-collapse:collapse!important;background:none!important}
+#inventory-page#inventory-page#inventory-page .ingredient-browser-table thead th{position:sticky;top:0;background:#fff!important;color:#8b796d!important;font-size:11px!important;font-weight:700!important;letter-spacing:.06em;text-transform:uppercase;padding:6px 6px!important;border:0!important;border-bottom:1px solid #ecdcc9!important;z-index:2}
+#inventory-page#inventory-page#inventory-page .ingredient-browser-table th:nth-child(2),#inventory-page#inventory-page#inventory-page .ingredient-browser-table td.x-cat{display:none!important}
+#inventory-page#inventory-page#inventory-page .ingredient-browser-table td{padding:10px 6px!important;border:0!important;border-top:1px solid #f4e9db!important;background:none!important;vertical-align:middle}
+#inventory-page#inventory-page#inventory-page .ingredient-browser-table tr.inventory-category-group-row td{padding:14px 6px 4px!important;border:0!important;background:none!important;color:#8b796d!important;font-size:11px!important;font-weight:700!important;letter-spacing:.08em;text-transform:uppercase}
+#inventory-page#inventory-page#inventory-page .inventory-category-marker{display:none!important}
+#inventory-page#inventory-page#inventory-page .inventory-category-count{color:#b3a296!important;font-weight:600!important}
+#inventory-page#inventory-page#inventory-page .inventory-ingredient-thumb{display:none!important}
+#inventory-page#inventory-page#inventory-page .inventory-ingredient-name{gap:0!important}
+#inventory-page#inventory-page#inventory-page .inventory-ingredient-name strong{font-size:14px!important;color:#3a2a20!important}
+#inventory-page#inventory-page#inventory-page .inventory-ingredient-name small{font-size:11px!important;color:#8b796d!important}
+#inventory-page#inventory-page#inventory-page .inventory-ingredient-row{cursor:pointer;height:auto!important;background:none!important;box-shadow:none!important}
+#inventory-page#inventory-page#inventory-page .inventory-ingredient-row:hover td{background:#fbf4ea!important}
+#inventory-page#inventory-page#inventory-page .inventory-ingredient-row.selected td{background:#fff0e3!important;border-top-color:transparent!important}
+#inventory-page#inventory-page#inventory-page .inventory-ingredient-row.selected td:first-child{border-radius:12px 0 0 12px}
+#inventory-page#inventory-page#inventory-page .inventory-ingredient-row.selected td:last-child{border-radius:0 12px 12px 0}
+#inventory-page#inventory-page#inventory-page .inventory-stock-value{text-align:right!important;font-weight:700!important;font-size:14px!important;color:#3a2a20!important;white-space:nowrap}
+#inventory-page#inventory-page#inventory-page .inventory-status-cell{text-align:right!important;width:1%;white-space:nowrap}
+#inventory-page#inventory-page#inventory-page .inventory-status-pill{display:inline-block!important;padding:3px 10px!important;border-radius:999px!important;font-size:11px!important;font-weight:700!important;background:#f4e9db!important;color:#8b796d!important;border:0!important}
+#inventory-page#inventory-page#inventory-page .inventory-status-pill.ok{background:#e8f3ea!important;color:#2f7a45!important}
+#inventory-page#inventory-page#inventory-page .inventory-status-pill.low{background:#fff0e3!important;color:#a94318!important}
+#inventory-page#inventory-page#inventory-page .inventory-status-pill.out{background:#fbe4e0!important;color:#c0392b!important}
+#inventory-page#inventory-page#inventory-page .inv-bar{display:block;height:5px;width:84px;margin:5px 0 0 auto;border-radius:9px;background:#f4e9db;overflow:hidden}
+#inventory-page#inventory-page#inventory-page .inv-bar b{display:block;height:100%;border-radius:9px;background:#ea5412}
+#inventory-page#inventory-page#inventory-page .inv-bar.ok b{background:#4c9a63}
+#inventory-page#inventory-page#inventory-page .inv-bar.out b{background:#c0392b}
+/* detail */
+#inventory-page#inventory-page#inventory-page .ingredient-detail-heading{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;padding:0 0 8px!important;border:0!important}
+#inventory-page#inventory-page#inventory-page .ingredient-detail-heading>div{flex:1;min-width:0}
+#inventory-page#inventory-page#inventory-page .ingredient-detail-heading .stat-label{display:none!important}
+#inventory-page#inventory-page#inventory-page .ingredient-detail-heading h3{font-size:18px!important;margin:0!important;letter-spacing:-.02em}
+#inventory-page#inventory-page#inventory-page .ingredient-detail-heading .placeholder-note{font-size:12px!important;color:#8b796d!important}
+#inventory-page#inventory-page#inventory-page .ingredient-detail-status{padding:3px 10px!important;border-radius:999px!important;font-size:11px!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important;background:#f4e9db!important;color:#8b796d!important;border:0!important}
+#inventory-page#inventory-page#inventory-page .ingredient-detail-status.ok{background:#e8f3ea!important;color:#2f7a45!important}
+#inventory-page#inventory-page#inventory-page .ingredient-detail-status.low{background:#fff0e3!important;color:#a94318!important}
+#inventory-page#inventory-page#inventory-page .ingredient-detail-status.out{background:#fbe4e0!important;color:#c0392b!important}
+#inventory-page#inventory-page#inventory-page .inv-close{flex:none;width:30px;height:30px;border:1px solid #ecdcc9;border-radius:50%;background:#fff;color:#8b796d;font-size:16px;line-height:1;display:grid;place-items:center;padding:0;cursor:pointer}
+#inventory-page#inventory-page#inventory-page .ingredient-detail-stock{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px 14px!important;margin:4px 0 14px!important}
+#inventory-page#inventory-page#inventory-page .ingredient-detail-stock-card{padding:0!important;border:0!important;background:none!important;border-radius:0!important}
+#inventory-page#inventory-page#inventory-page .ingredient-detail-stock-card span{font-size:11px!important;text-transform:none!important;letter-spacing:0!important;color:#8b796d!important}
+#inventory-page#inventory-page#inventory-page .ingredient-detail-stock-card strong{display:block;font-size:20px!important;color:#3a2a20!important}
+#inventory-page#inventory-page#inventory-page .ingredient-detail-stock .inv-bar{grid-column:1/-1;width:100%;margin:2px 0 0}
+#inventory-page#inventory-page#inventory-page .ingredient-action-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:0 0 4px!important}
+#inventory-page#inventory-page#inventory-page .ingredient-action-card,#inventory-page#inventory-page#inventory-page .ingredient-action-card.purchase,#inventory-page#inventory-page#inventory-page .ingredient-action-card.usage,#inventory-page#inventory-page#inventory-page .ingredient-action-card.adjust{min-height:0!important;padding:11px 10px!important;text-align:center!important;border:1px solid #ecdcc9!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important;color:#3a2a20!important}
+#inventory-page#inventory-page#inventory-page .ingredient-action-card strong{font-size:13px!important;font-weight:700!important;color:inherit!important}
+#inventory-page#inventory-page#inventory-page .ingredient-action-card.purchase{grid-column:1/-1;background:#ea5412!important;border-color:#ea5412!important;color:#fff!important}
+#inventory-page#inventory-page#inventory-page .inv-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;align-items:flex-start}
+#inventory-page#inventory-page#inventory-page .inv-links .ingredient-edit-toolbar{margin:0!important;padding:0!important}
+#inventory-page#inventory-page#inventory-page .inv-links .ingredient-edit-toolbar .refresh-orders-button,#inventory-page#inventory-page#inventory-page .inv-links .ingredient-category-manager>summary{width:auto!important;min-height:0!important;height:auto!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:#a94318!important;font-size:12px!important;font-weight:700!important;cursor:pointer;list-style:none}
+#inventory-page#inventory-page#inventory-page .inv-links .ingredient-category-manager{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#inventory-page#inventory-page#inventory-page .inv-links .ingredient-category-manager[open]{flex:1 1 100%}
+#inventory-page#inventory-page#inventory-page .ingredient-movement-heading{margin-top:14px!important;padding-top:10px;border-top:1px solid #f4e9db}
+#inventory-page#inventory-page#inventory-page .ingredient-movement-heading h4{font-size:13px!important}
+#inventory-page#inventory-page#inventory-page .ingredient-movement-heading span{font-size:11px!important;color:#8b796d!important}
+/* phone / portrait */
+@media(max-width:700px),(max-width:1024px) and (orientation:portrait){
+#inventory-page#inventory-page#inventory-page #inventory-section>.orders-header h2{font-size:20px!important}
+#inventory-page#inventory-page#inventory-page .l-full{display:none}
+#inventory-page#inventory-page#inventory-page .l-short{display:inline}
+#inventory-page#inventory-page#inventory-page #inventory-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px 0!important}
+#inventory-page#inventory-page#inventory-page .inventory-stat-card:nth-child(3){border-left:0!important}
+#inventory-page#inventory-page#inventory-page .ingredient-browser-layout,#inventory-page#inventory-page#inventory-page .ingredient-browser-layout.inv-none{grid-template-columns:minmax(0,1fr)!important}
+#inventory-page#inventory-page#inventory-page .inv-none .ingredient-detail-panel{display:block!important}
+#inventory-page#inventory-page#inventory-page .ingredient-list-scroll{max-height:none!important;overflow:visible!important;min-height:0}
+#inventory-page#inventory-page#inventory-page .ingredient-browser-table thead th{position:static}
+#inventory-page#inventory-page#inventory-page .ingredient-detail-panel{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:10060!important;max-height:88dvh!important;overflow-y:auto!important;border-radius:24px 24px 0 0!important;border-bottom:0!important;padding:10px 16px calc(18px + env(safe-area-inset-bottom))!important;transform:translateY(110%);transition:transform .22s ease;box-shadow:0 -12px 34px rgba(72,34,15,.18)!important}
+#inventory-page#inventory-page#inventory-page .ingredient-detail-panel::before{content:"";display:block;width:38px;height:4px;border-radius:9px;background:#ecdcc9;margin:0 auto 10px}
+#inventory-page#inventory-page#inventory-page.inv-sheet .ingredient-detail-panel{transform:translateY(0)!important}
+#inventory-page#inventory-page#inventory-page.inv-sheet .inv-backdrop{display:block;position:fixed;inset:0;background:rgba(58,42,32,.38);z-index:10055}
+#inventory-page#inventory-page#inventory-page .ingredient-action-card,#inventory-page#inventory-page#inventory-page .ingredient-action-card.purchase,#inventory-page#inventory-page#inventory-page .ingredient-action-card.usage,#inventory-page#inventory-page#inventory-page .ingredient-action-card.adjust{padding:13px 10px!important}
+}
+/* ancestors of the fixed sheet must not create containing blocks */
+#inventory-page#inventory-page#inventory-page,#inventory-page#inventory-page#inventory-page #inventory-section,#inventory-page#inventory-page#inventory-page #inventory-stock-workspace,#inventory-page#inventory-page#inventory-page .ingredient-browser-layout{transform:none!important;filter:none!important;backdrop-filter:none!important;contain:none!important;will-change:auto!important;animation:none!important}
+</style>
+<script id="mansion-inventory-v121">
+(function(){
+ var page=document.getElementById('inventory-page');if(!page)return;
+ var lay=page.querySelector('.ingredient-browser-layout');
+ var head=page.querySelector('#inventory-section>.orders-header');
+ var acts=page.querySelector('.ingredient-header-actions');
+ if(head&&acts){var b=acts.querySelector('button');if(b)b.innerHTML="<svg class='mi' aria-hidden='true' viewBox='0 0 24 24'><use href='#i-plus'/></svg><span class='l-full'>Add ingredient</span><span class='l-short'>Add</span>";head.appendChild(acts)}
+ var tb=page.querySelector('.ingredient-edit-toolbar'),cm=page.querySelector('.ingredient-category-manager');
+ if(tb&&cm&&tb.parentNode){var w=document.createElement('div');w.className='inv-links';tb.parentNode.insertBefore(w,tb);w.appendChild(tb);w.appendChild(cm);var eb=tb.querySelector('button');if(eb)eb.textContent='Edit details';var sm=cm.querySelector('summary');if(sm)sm.textContent='Categories'}
+ var hd=page.querySelector('.ingredient-detail-heading');
+ if(hd){var x=document.createElement('button');x.type='button';x.className='inv-close';x.setAttribute('aria-label','Close');x.innerHTML='&times;';x.onclick=function(){closeIngredientPanel()};hd.appendChild(x)}
+ function stacked(){return window.matchMedia('(max-width:700px),(max-width:1024px) and (orientation:portrait)').matches}
+ function state(i){var st=Number(i.current_stock||0);return st<=0?'out':(inventoryIsLow(i)?'low':'ok')}
+ function pct(i){var m=Number(i.max_stock||0),st=Number(i.current_stock||0);return m>0?Math.max(0,Math.min(100,st/m*100)):0}
+ var LBL={out:'Out',low:'Low',ok:'OK'};
+ function sync(){var c=document.getElementById('ingredient-detail-content');var none=!c||c.style.display==='none';if(lay)lay.classList.toggle('inv-none',none);if(none)page.classList.remove('inv-sheet');else if(stacked())page.classList.add('inv-sheet')}
+ function decorateTable(){
+  page.querySelectorAll('#inventory-list td[colspan="4"]').forEach(function(t){t.setAttribute('colspan','3')});
+  var rows=page.querySelectorAll('tr.inventory-ingredient-row');
+  rows.forEach(function(tr){
+   var m=(tr.getAttribute('aria-label')||'').replace(/^View /,'').replace(/ details$/,'');
+   var it=(window.inventoryIngredients||inventoryIngredients).find(function(i){return String(i.name)===m});if(!it)return;
+   var s=state(it);
+   var td=tr.children[1];if(td)td.classList.add('x-cat');
+   var pill=tr.querySelector('.inventory-status-pill');if(pill){pill.className='inventory-status-pill '+s;pill.textContent=LBL[s]}
+   var sv=tr.querySelector('.inventory-stock-value');
+   if(sv&&!sv.querySelector('.inv-bar')){var bar=document.createElement('i');bar.className='inv-bar '+s;var bb=document.createElement('b');bb.style.width=pct(it)+'%';bar.appendChild(bb);sv.appendChild(bar)}
+  });
+ }
+ function decorateDetail(id){
+  var it=inventoryIngredients.find(function(i){return Number(i.id)===Number(id)});if(!it)return;
+  var s=state(it);var st=document.getElementById('ingredient-detail-status');
+  if(st){st.textContent=LBL[s];st.className='ingredient-detail-status '+s}
+  var sb=document.getElementById('ingredient-detail-stock');
+  if(sb&&!sb.querySelector('.inv-bar')){var bar=document.createElement('i');bar.className='inv-bar '+s;var bb=document.createElement('b');bb.style.width=pct(it)+'%';bar.appendChild(bb);sb.appendChild(bar)}
+ }
+ var _r=window.renderInventoryTable;
+ window.renderInventoryTable=function(){var r=_r.apply(this,arguments);decorateTable();return r};
+ var _e=window.editInventoryIngredient;
+ window.editInventoryIngredient=function(id){var r=_e.apply(this,arguments);decorateDetail(id);sync();return r};
+ var _n=window.startNewIngredient;
+ window.startNewIngredient=function(){var r=_n.apply(this,arguments);sync();return r};
+ var _z=window.resetIngredientForm;
+ window.resetIngredientForm=function(){var r=_z.apply(this,arguments);sync();return r};
+ window.closeIngredientPanel=function(){
+  selectedInventoryIngredientId=null;
+  var c=document.getElementById('ingredient-detail-content');if(c)c.style.display='none';
+  var f=document.getElementById('ingredient-form');if(f)f.style.display='none';
+  window.renderInventoryTable();sync();
+ };
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&page.classList.contains('inv-sheet'))closeIngredientPanel()});
+ sync();
+ try{window.renderInventoryTable()}catch(e){}
+})();
+</script>
+<style id="mansion-margins-v122">
+/* header */
+#margins-page#margins-page#margins-page .mc-recipes-header{display:flex!important;align-items:center!important;gap:10px!important;margin:0 0 12px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#margins-page#margins-page#margins-page .mc-recipes-header>div:first-child{min-width:0;flex:1}
+#margins-page#margins-page#margins-page .mc-recipes-header h2{font-family:inherit!important;font-size:22px!important;font-weight:800!important;color:#3a2a20!important;margin:0!important;line-height:1.2!important;letter-spacing:-.02em}
+#margins-page#margins-page#margins-page .mc-recipes-header p{margin:2px 0 0!important;font-size:12px!important;color:#8b796d!important}
+#margins-page#margins-page#margins-page .mg-refresh{flex:none!important;width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;display:grid!important;place-items:center;border:1px solid #ecdcc9!important;border-radius:11px!important;background:#fff!important;color:#a94318!important;box-shadow:none!important;margin:0 0 0 auto!important}
+#margins-page#margins-page#margins-page .mg-refresh .mi{width:16px;height:16px}
+/* stats */
+#margins-page#margins-page#margins-page .mc-recipes-stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;margin:0 0 12px!important;padding:12px 0!important;background:#fff!important;border:1px solid #ecdcc9!important;border-radius:20px!important;box-shadow:none!important}
+#margins-page#margins-page#margins-page .mc-recipes-stats .stat-card,#margins-page#margins-page#margins-page .mc-recipes-stats .stat-card:nth-child(n){display:flex!important;flex-direction:column-reverse;justify-content:flex-end;gap:0;min-height:0!important;margin:0!important;padding:2px 18px!important;background:none!important;border:0!important;border-left:1px solid #ecdcc9!important;border-radius:0!important;box-shadow:none!important}
+#margins-page#margins-page#margins-page .mc-recipes-stats .stat-card:first-child{border-left:0!important}
+#margins-page#margins-page#margins-page .mc-recipes-stats .stat-label{font-size:12px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:#8b796d!important;margin:0!important}
+#margins-page#margins-page#margins-page .mc-recipes-stats .stat-value{font-size:24px!important;line-height:1.2!important;font-weight:800!important;color:#3a2a20!important;margin:0!important}
+#margins-page#margins-page#margins-page .mc-recipes-stats .stat-value.is-good{color:#2f7a45!important}
+#margins-page#margins-page#margins-page .mc-recipes-stats .stat-value.is-warn,#margins-page#margins-page#margins-page .mc-low-margin-stat .stat-value{color:#a94318!important}
+/* tabs */
+#margins-page#margins-page#margins-page .mc-recipes-tabs{display:flex!important;gap:4px!important;width:max-content!important;max-width:100%!important;overflow-x:auto;margin:0 0 14px!important;padding:4px!important;background:#fff!important;border:1px solid #ecdcc9!important;border-radius:999px!important;box-shadow:none!important}
+#margins-page#margins-page#margins-page .mc-recipes-tab{flex:none!important;width:auto!important;min-height:0!important;height:auto!important;padding:7px 14px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#8b796d!important;font-size:13px!important;font-weight:700!important;box-shadow:none!important;margin:0!important}
+#margins-page#margins-page#margins-page .mc-recipes-tab .mi{display:none!important}
+#margins-page#margins-page#margins-page .mc-recipes-tab.active{background:#ea5412!important;color:#fff!important}
+/* products */
+#margins-page#margins-page#margins-page .mc-products-layout{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1.15fr)!important;gap:14px!important;align-items:start!important}
+#margins-page#margins-page#margins-page .mc-products-browser,#margins-page#margins-page#margins-page .mc-product-detail{background:#fff!important;border:1px solid #ecdcc9!important;border-radius:20px!important;box-shadow:none!important;padding:14px!important;min-width:0}
+#margins-page#margins-page#margins-page .mc-panel-heading{display:none!important}
+#margins-page#margins-page#margins-page .mc-product-filters{display:flex!important;gap:8px!important;margin:0 0 10px!important;align-items:center}
+#margins-page#margins-page#margins-page .mc-product-filters input{flex:1;min-width:0;height:36px!important;min-height:36px!important;border:1px solid #ecdcc9!important;border-radius:12px!important;background:#fff!important;font-size:13px!important;padding:0 12px!important}
+#margins-page#margins-page#margins-page .mc-product-filters select{display:none!important}
+#margins-page#margins-page#margins-page .mc-product-filters .mc-add-product{flex:none;width:auto!important;height:36px!important;min-height:36px!important;padding:0 14px!important;border-radius:12px!important;background:#ea5412!important;border:0!important;color:#fff!important;font-size:13px!important;font-weight:700!important;box-shadow:none!important;display:inline-flex!important;align-items:center;gap:5px}
+#margins-page#margins-page#margins-page .mc-product-filters .mi{width:14px;height:14px}
+#margins-page#margins-page#margins-page .mc-product-category-chips{display:flex!important;flex-wrap:wrap;gap:6px!important;margin:0 0 4px!important}
+#margins-page#margins-page#margins-page .mc-product-category-chips button{padding:6px 11px!important;font-size:12px!important;font-weight:700!important;background:#fff!important;border:1px solid #ecdcc9!important;color:#8b796d!important}
+#margins-page#margins-page#margins-page .mc-product-category-chips button.active{background:#ea5412!important;border-color:#ea5412!important;color:#fff!important}
+#margins-page#margins-page#margins-page .mc-product-list{gap:0!important;max-height:calc(100vh - 330px)!important;min-height:220px}
+#margins-page#margins-page#margins-page .mc-category-group-heading{display:flex!important;justify-content:flex-start!important;gap:6px;padding:14px 4px 4px!important;background:none!important;border:0!important;font-size:11px!important;font-weight:700!important;letter-spacing:.08em;text-transform:uppercase;color:#8b796d!important}
+#margins-page#margins-page#margins-page .mc-category-count{background:none!important;padding:0!important;color:#b3a296!important;font-weight:600!important}
+#margins-page#margins-page#margins-page .mc-category-count::before{content:"· "}
+#margins-page#margins-page#margins-page .mc-product-row{grid-template-columns:minmax(0,1fr) auto auto 34px!important;min-height:0!important;padding:10px 6px!important;gap:10px!important;border:0!important;border-top:1px solid #f4e9db!important;border-radius:0!important;background:none!important}
+#margins-page#margins-page#margins-page .mc-product-row:hover{background:#fbf4ea!important}
+#margins-page#margins-page#margins-page .mc-product-row.selected{background:#fff0e3!important;border-top-color:transparent!important;border-radius:12px!important}
+#margins-page#margins-page#margins-page .mc-product-thumb,#margins-page#margins-page#margins-page .mc-product-arrow{display:none!important}
+#margins-page#margins-page#margins-page .mc-product-name{font-size:14px!important;color:#3a2a20!important}
+#margins-page#margins-page#margins-page .mc-product-category{font-size:11px!important;color:#8b796d!important;margin-top:1px!important}
+#margins-page#margins-page#margins-page .mc-product-price{font-size:14px!important;font-weight:700!important;color:#3a2a20!important}
+#margins-page#margins-page#margins-page .mc-product-status{width:30px!important;height:18px!important;background:#e3d6c6!important}
+#margins-page#margins-page#margins-page .mc-product-status:after{width:14px!important;height:14px!important;top:2px!important;left:2px!important}
+#margins-page#margins-page#margins-page .mc-product-status.on{background:#ea5412!important}
+#margins-page#margins-page#margins-page .mc-product-status.on:after{left:14px!important}
+#margins-page#margins-page#margins-page .mg-m{display:inline-block;min-width:46px;text-align:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#f4e9db;color:#8b796d}
+#margins-page#margins-page#margins-page .mg-m.ok{background:#e8f3ea;color:#2f7a45}
+#margins-page#margins-page#margins-page .mg-m.low{background:#fff0e3;color:#a94318}
+#margins-page#margins-page#margins-page .mc-list-footer{border-top:0!important;padding-top:8px!important;margin-top:4px!important}
+#margins-page#margins-page#margins-page .mc-list-footer .refresh-orders-button{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:0!important;color:#a94318!important;font-weight:700!important;width:auto!important}
+#margins-page#margins-page#margins-page .mg-backdrop{display:none}
+/* detail */
+#margins-page#margins-page#margins-page .mc-product-detail{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
+#margins-page#margins-page#margins-page .mc-new-product-header{display:flex!important;align-items:center!important;gap:12px!important;padding:0 0 2px!important;border:0!important;background:none!important}
+#margins-page#margins-page#margins-page .mc-new-product-photo{flex:none;width:44px!important;height:44px!important;border-radius:14px!important;background:#fff0e3!important;display:grid;place-items:center;color:#ea5412}
+#margins-page#margins-page#margins-page .mc-new-product-title{flex:1;min-width:0}
+#margins-page#margins-page#margins-page .mc-new-product-title h3{font-size:17px!important;margin:0!important;letter-spacing:-.02em}
+#margins-page#margins-page#margins-page .mc-new-product-title small{display:none!important}
+#margins-page#margins-page#margins-page .mc-detail-tags{display:flex;gap:6px;margin-top:3px}
+#margins-page#margins-page#margins-page .mc-detail-tag,#margins-page#margins-page#margins-page .mc-detail-tag.alt{padding:2px 9px!important;border-radius:999px!important;font-size:11px!important;font-weight:700!important;background:#f4e9db!important;color:#8b796d!important;border:0!important}
+#margins-page#margins-page#margins-page .mc-new-product-header>.refresh-orders-button{flex:none;width:auto!important;height:34px!important;min-height:34px!important;padding:0 12px!important;border-radius:11px!important;border:1px solid #ecdcc9!important;background:#fff!important;box-shadow:none!important;font-size:12px!important}
+#margins-page#margins-page#margins-page .mc-new-detail-tabs{display:flex!important;gap:18px!important;margin:10px 0!important;padding:0!important;border:0!important;border-bottom:1px solid #ecdcc9!important;background:none!important;overflow-x:auto;border-radius:0!important}
+#margins-page#margins-page#margins-page .mc-new-detail-tabs button{flex:none;width:auto!important;min-height:0!important;padding:8px 0!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#8b796d!important;font-size:13px!important;font-weight:700!important}
+#margins-page#margins-page#margins-page .mc-new-detail-tabs button .mi{display:none!important}
+#margins-page#margins-page#margins-page .mc-new-detail-tabs button.active{color:#ea5412!important;border-bottom-color:#ea5412!important}
+#margins-page#margins-page#margins-page .mc-new-detail-columns{display:block!important}
+#margins-page#margins-page#margins-page .mc-new-section-heading{display:flex!important;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px!important}
+#margins-page#margins-page#margins-page .mc-new-section-heading h4{font-size:14px!important;margin:0!important}
+#margins-page#margins-page#margins-page .mc-new-section-heading p{display:none!important}
+#margins-page#margins-page#margins-page .mc-new-section-heading .refresh-orders-button{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:0!important;height:auto!important;width:auto!important;color:#a94318!important;font-size:12px!important;font-weight:700!important}
+#margins-page#margins-page#margins-page .mc-new-section-heading .mi{display:none}
+#margins-page#margins-page#margins-page .mc-new-table-wrap{border:0!important;background:none!important}
+#margins-page#margins-page#margins-page .mc-new-recipe-table th{font-size:11px!important;color:#8b796d!important;background:none!important;border:0!important;border-bottom:1px solid #ecdcc9!important}
+#margins-page#margins-page#margins-page .mc-new-recipe-table td{border:0!important;border-top:1px solid #f4e9db!important;font-size:13px!important}
+#margins-page#margins-page#margins-page .mc-new-cost-side{background:none!important;border:0!important;padding:0!important;margin:12px 0 0!important;box-shadow:none!important}
+#margins-page#margins-page#margins-page .mc-new-cost-side h4{font-size:14px!important;margin:0 0 4px!important}
+#margins-page#margins-page#margins-page .mc-new-cost-row{display:flex!important;justify-content:space-between;padding:7px 0!important;font-size:13px!important;border:0!important;border-top:1px solid #f4e9db!important;background:none!important}
+#margins-page#margins-page#margins-page .mc-new-cost-row.total{font-weight:800}
+#margins-page#margins-page#margins-page .mc-new-margin-box{display:flex!important;justify-content:space-between;align-items:baseline;margin-top:8px!important;padding:10px 12px!important;background:#fbf4ea!important;border:0!important;border-radius:14px!important;color:#3a2a20!important;min-height:0!important}
+#margins-page#margins-page#margins-page .mc-new-margin-box span{font-size:12px!important;color:#8b796d!important}
+#margins-page#margins-page#margins-page .mc-new-margin-box strong{font-size:22px!important;color:#3a2a20!important}
+#margins-page#margins-page#margins-page .mc-new-cost-side p{font-size:11px!important;color:#8b796d!important;margin:8px 0 0!important}
+#margins-page#margins-page#margins-page .mc-new-price-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+#margins-page#margins-page#margins-page .mc-new-price-card{background:#fff!important;border:1px solid #ecdcc9!important;border-radius:14px!important;box-shadow:none!important}
+#margins-page#margins-page#margins-page .mc-empty-state{padding:26px 10px!important;font-size:13px!important}
+/* margin table */
+#margins-page#margins-page#margins-page .mc-margin-overview-grid{display:none!important}
+#margins-page#margins-page#margins-page .margin-menu-panel,#margins-page#margins-page#margins-page .mc-margin-dashboard{background:#fff!important;border:1px solid #ecdcc9!important;border-radius:20px!important;box-shadow:none!important;padding:14px!important}
+#margins-page#margins-page#margins-page .mc-margin-toolbar{display:flex!important;flex-wrap:wrap;align-items:center!important;gap:8px!important;margin:0 0 8px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#margins-page#margins-page#margins-page .mc-margin-search{flex:1 1 200px;min-width:0;margin:0!important}
+#margins-page#margins-page#margins-page .mc-margin-search input{height:36px!important;min-height:36px!important;border:1px solid #ecdcc9!important;border-radius:12px!important;background:#fff!important;font-size:13px!important;box-sizing:border-box!important}
+#margins-page#margins-page#margins-page .mc-margin-toolbar select{height:36px!important;min-height:36px!important;width:auto!important;max-width:150px;border:1px solid #ecdcc9!important;border-radius:12px!important;background:#fff!important;font-size:12.5px!important;padding:0 10px!important}
+#margins-page#margins-page#margins-page .mc-margin-channel-legend{display:none!important}
+#margins-page#margins-page#margins-page .mc-margin-export{flex:none;font-size:0!important;width:34px!important;min-width:34px!important;height:36px!important;min-height:36px!important;padding:0!important;display:grid!important;place-items:center;border:1px solid #ecdcc9!important;border-radius:11px!important;background:#fff!important;color:#a94318!important;box-shadow:none!important}
+#margins-page#margins-page#margins-page .mc-margin-export .mi{width:16px;height:16px;font-size:16px}
+#margins-page#margins-page#margins-page .mc-margin-table-scroll{border:0!important;border-radius:0!important;background:none!important}
+#margins-page#margins-page#margins-page .mc-margin-table-head,#margins-page#margins-page#margins-page .mc-margin-table-row{grid-template-columns:minmax(150px,1.6fr) 70px repeat(3,minmax(110px,1fr)) 90px 22px!important;min-width:0!important;gap:8px!important}
+#margins-page#margins-page#margins-page .mc-margin-table-head>span:nth-child(2),#margins-page#margins-page#margins-page .mc-margin-category-cell{display:none!important}
+#margins-page#margins-page#margins-page .mc-margin-table-head{background:none!important;border:0!important;border-bottom:1px solid #ecdcc9!important;border-radius:0!important;color:#8b796d!important;font-size:11px!important;font-weight:700!important;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px!important}
+#margins-page#margins-page#margins-page .mc-margin-table-head>span,#margins-page#margins-page#margins-page .mc-margin-table-head>span.direct,#margins-page#margins-page#margins-page .mc-margin-table-head>span.grab,#margins-page#margins-page#margins-page .mc-margin-table-head>span.lineman{background:none!important;color:#8b796d!important;border-radius:0!important;padding:0!important;text-align:left!important}
+#margins-page#margins-page#margins-page .mc-margin-table-head small{display:none!important}
+#margins-page#margins-page#margins-page .mc-margin-table-product{border:0!important;border-top:1px solid #f4e9db!important;border-radius:0!important;background:none!important;box-shadow:none!important;margin:0!important}
+#margins-page#margins-page#margins-page .mc-margin-table-row{background:none!important;border:0!important;box-shadow:none!important;padding:10px 8px!important;min-height:0!important}
+#margins-page#margins-page#margins-page .mc-margin-table-row:hover{background:#fbf4ea!important}
+#margins-page#margins-page#margins-page .mc-margin-product-thumb{display:none!important}
+#margins-page#margins-page#margins-page .mc-margin-product-cell strong{font-size:14px!important;color:#3a2a20!important}
+#margins-page#margins-page#margins-page .mc-margin-channel-cell,#margins-page#margins-page#margins-page .mc-margin-channel-cell.direct,#margins-page#margins-page#margins-page .mc-margin-channel-cell.grab,#margins-page#margins-page#margins-page .mc-margin-channel-cell.lineman{background:none!important;border:0!important;padding:0!important}
+#margins-page#margins-page#margins-page .mc-margin-price-margin{display:flex;gap:8px;align-items:baseline}
+#margins-page#margins-page#margins-page .mc-margin-price-margin strong{background:none!important;padding:0!important;font-size:13px!important}
+#margins-page#margins-page#margins-page .mc-margin-price-margin strong.is-good{color:#2f7a45!important}
+#margins-page#margins-page#margins-page .mc-margin-price-margin strong.is-warning{color:#a94318!important}
+#margins-page#margins-page#margins-page .mc-margin-price-margin strong.is-neutral{color:#8b796d!important}
+#margins-page#margins-page#margins-page .mc-margin-status-pill{font-style:normal!important;padding:3px 10px!important;border-radius:999px!important;font-size:11px!important;font-weight:700!important;background:#f4e9db!important;color:#8b796d!important;border:0!important}
+#margins-page#margins-page#margins-page .mc-margin-status-pill.healthy{background:#e8f3ea!important;color:#2f7a45!important}
+#margins-page#margins-page#margins-page .mc-margin-status-pill.low,#margins-page#margins-page#margins-page .mc-margin-status-pill.check{background:#fff0e3!important;color:#a94318!important}
+#margins-page#margins-page#margins-page .mc-margin-table-footer span:last-child{display:none!important}
+#margins-page#margins-page#margins-page .mc-margin-table-footer{font-size:11px!important;color:#8b796d!important}
+#margins-page#margins-page#margins-page .mc-margin-method-note{background:none!important;border:0!important;padding:0!important;font-size:11px!important;color:#8b796d!important;margin:6px 0 0!important}
+/* recipes editor */
+#margins-page#margins-page#margins-page .mc-recipe-editor-heading{display:none!important}
+#margins-page#margins-page#margins-page .mc-recipe-editor-form{background:#fff!important;border:1px solid #ecdcc9!important;border-radius:20px!important;box-shadow:none!important;padding:14px!important}
+#margins-page#margins-page#margins-page .mc-recipe-product-picker{background:none!important;border:0!important;box-shadow:none!important;padding:0 0 10px!important;margin:0!important}
+#margins-page#margins-page#margins-page .mc-recipe-product-picker .placeholder-note{display:none!important}
+#margins-page#margins-page#margins-page .mc-recipe-info-card,#margins-page#margins-page#margins-page .mc-recipe-ingredients-card{background:#fff!important;border:1px solid #ecdcc9!important;border-radius:18px!important;box-shadow:none!important;padding:14px!important}
+#margins-page#margins-page#margins-page .mc-recipe-section-heading{border:0!important;padding:0 0 6px!important;margin:0 0 4px!important}
+#margins-page#margins-page#margins-page .mc-recipe-section-heading>span{display:none!important}
+#margins-page#margins-page#margins-page .mc-recipe-section-heading h4{font-size:14px!important}
+#margins-page#margins-page#margins-page .mc-recipe-section-heading p{font-size:11px!important;color:#8b796d!important}
+#margins-page#margins-page#margins-page .mc-recipe-editor-form input:not([type=file]):not([type=checkbox]),#margins-page#margins-page#margins-page .mc-recipe-editor-form select{border-radius:12px!important;min-height:38px;border:1px solid #ecdcc9!important;background:#fff!important}
+#margins-page#margins-page#margins-page .mc-recipe-cost-summary{background:#fbf4ea!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+#margins-page#margins-page#margins-page .mc-recipe-form-footer{border:0!important;background:none!important;padding:10px 0 0!important}
+#margins-page#margins-page#margins-page #recipe-save-button{width:auto!important;height:40px!important;min-height:0!important;padding:0 20px!important;border-radius:12px!important;background:#ea5412!important;border:0!important;box-shadow:none!important;font-size:13px!important;font-weight:700!important}
+/* settings */
+#margins-page#margins-page#margins-page .mc-settings-page{background:#fff!important;border:1px solid #ecdcc9!important;border-radius:20px!important;box-shadow:none!important;padding:14px!important}
+#margins-page#margins-page#margins-page .mc-settings-eyebrow,#margins-page#margins-page#margins-page .mc-settings-intro-icon,#margins-page#margins-page#margins-page .mc-setting-index,#margins-page#margins-page#margins-page .mc-setting-icon,#margins-page#margins-page#margins-page .mc-settings-info-icon{display:none!important}
+#margins-page#margins-page#margins-page .mc-settings-intro{border:0!important;padding:0 0 8px!important;margin:0!important}
+#margins-page#margins-page#margins-page .mc-settings-intro h3{font-size:16px!important;margin:0!important}
+#margins-page#margins-page#margins-page .mc-settings-intro p{font-size:12px!important;color:#8b796d!important;margin:2px 0 0!important}
+#margins-page#margins-page#margins-page .mc-setting-option{background:#fff!important;border:1px solid #ecdcc9!important;border-radius:18px!important;box-shadow:none!important;padding:14px!important}
+#margins-page#margins-page#margins-page .mc-setting-option-head{display:none!important}
+#margins-page#margins-page#margins-page .mc-settings-info{background:none!important;border:0!important;padding:0!important;margin:10px 0 0!important}
+#margins-page#margins-page#margins-page .mc-settings-info p{font-size:11px!important;color:#8b796d!important;margin:2px 0 0!important}
+#margins-page#margins-page#margins-page .mc-settings-info strong{font-size:12px!important;color:#3a2a20}
+#margins-page#margins-page#margins-page .mc-settings-footer{display:flex!important;align-items:center;justify-content:space-between;gap:12px;border:0!important;background:none!important;padding:10px 0 0!important}
+#margins-page#margins-page#margins-page .mc-settings-footer>span{font-size:11px!important;color:#8b796d!important}
+#margins-page#margins-page#margins-page .mc-settings-save-button{width:auto!important;flex:none!important;height:40px!important;min-height:0!important;padding:0 20px!important;border-radius:12px!important;background:#ea5412!important;box-shadow:none!important;font-size:13px!important}
+#margins-page#margins-page#margins-page .mc-margin-status{font-size:11px!important;color:#8b796d!important;margin:10px 4px 0!important;background:none!important;border:0!important;padding:0!important}
+#margins-page#margins-page#margins-page .mc-new-cost-row.total{margin:0!important;padding:7px 0!important;background:none!important;border-radius:0!important}
+#margins-page#margins-page#margins-page .mc-margin-search{position:relative;border:0!important;background:none!important;padding:0!important;box-shadow:none!important;display:block!important}
+#margins-page#margins-page#margins-page .mc-margin-search>span{position:absolute!important;left:0!important;top:0!important;bottom:auto!important;transform:none!important;width:34px!important;height:36px!important;display:grid!important;place-items:center!important;z-index:2;margin:0!important;pointer-events:none;color:#8b796d}
+#margins-page#margins-page#margins-page .mc-margin-search input{padding-left:34px!important;width:100%!important}
+#margins-page#margins-page#margins-page .mc-margin-table-row>*,#margins-page#margins-page#margins-page .mc-margin-table-head>*{justify-self:start!important;text-align:left!important}
+#margins-page#margins-page#margins-page .mc-margin-channel-cell,#margins-page#margins-page#margins-page .mc-margin-price-margin{justify-content:flex-start!important}
+#margins-page#margins-page#margins-page .mc-margin-recipe-cost{font-size:13px!important}
+/* phone / portrait */
+@media(max-width:700px),(max-width:1024px) and (orientation:portrait){
+#margins-page#margins-page#margins-page .mc-recipes-header h2{font-size:20px!important}
+#margins-page#margins-page#margins-page .mc-recipes-tab{padding:7px 10px!important;font-size:12.5px!important}
+#margins-page#margins-page#margins-page .mc-recipes-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px 0!important}
+#margins-page#margins-page#margins-page .mc-recipes-stats .stat-card:nth-child(3){border-left:0!important}
+#margins-page#margins-page#margins-page .mc-products-layout{grid-template-columns:minmax(0,1fr)!important}
+#margins-page#margins-page#margins-page .mc-product-list{max-height:none!important;overflow:visible!important;min-height:0}
+#margins-page#margins-page#margins-page .mc-product-detail{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:10060!important;max-height:88dvh!important;overflow-y:auto!important;border-radius:24px 24px 0 0!important;border-bottom:0!important;padding:10px 16px calc(18px + env(safe-area-inset-bottom))!important;transform:translateY(110%);transition:transform .22s ease;box-shadow:0 -12px 34px rgba(72,34,15,.18)!important}
+#margins-page#margins-page#margins-page .mc-product-detail::before{content:"";display:block;width:38px;height:4px;border-radius:9px;background:#ecdcc9;margin:0 auto 10px}
+#margins-page#margins-page#margins-page.mg-sheet .mc-product-detail{transform:translateY(0)!important}
+#margins-page#margins-page#margins-page.mg-sheet .mg-backdrop{display:block;position:fixed;inset:0;background:rgba(58,42,32,.38);z-index:10055}
+#margins-page#margins-page#margins-page .mc-new-price-grid{grid-template-columns:minmax(0,1fr)!important}
+#margins-page#margins-page#margins-page .mc-margin-table-scroll{overflow-x:auto}
+#margins-page#margins-page#margins-page .mc-margin-table-head,#margins-page#margins-page#margins-page .mc-margin-table-row{grid-template-columns:minmax(0,1fr) auto auto 18px!important;min-width:0!important}
+#margins-page#margins-page#margins-page .mc-margin-table-head>span:nth-child(3),#margins-page#margins-page#margins-page .mc-margin-table-head>span:nth-child(5),#margins-page#margins-page#margins-page .mc-margin-table-head>span:nth-child(6),#margins-page#margins-page#margins-page .mc-margin-table-row>:nth-child(3),#margins-page#margins-page#margins-page .mc-margin-table-row>:nth-child(5),#margins-page#margins-page#margins-page .mc-margin-table-row>:nth-child(6){display:none!important}
+#margins-page#margins-page#margins-page .mc-margin-table-scroll{overflow-x:visible}
+#margins-page#margins-page#margins-page .mc-margin-product-cell{display:block!important;min-width:0!important;max-width:100%;overflow:hidden}
+#margins-page#margins-page#margins-page .mc-margin-product-cell strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+#margins-page#margins-page#margins-page .mc-margin-price-margin{flex-direction:column!important;gap:0!important;align-items:flex-end!important}
+#margins-page#margins-page#margins-page .mc-margin-table-row>:nth-child(4){justify-self:end!important;text-align:right!important}
+#margins-page#margins-page#margins-page .mc-margin-table-head>span:nth-child(4){justify-self:end!important;text-align:right!important}
+#margins-page#margins-page#margins-page .mc-margin-toolbar select{flex:1 1 40%;max-width:none}
+#margins-page#margins-page#margins-page .mc-recipe-editor-columns{grid-template-columns:minmax(0,1fr)!important}
+#margins-page#margins-page#margins-page .mc-settings-grid{grid-template-columns:minmax(0,1fr)!important}
+#margins-page#margins-page#margins-page .mc-settings-footer{flex-direction:column;align-items:stretch}
+#margins-page#margins-page#margins-page .mc-settings-save-button{width:100%!important}
+}
+#margins-page#margins-page#margins-page,#margins-page#margins-page#margins-page .mc-recipes-page,#margins-page#margins-page#margins-page .mc-workspace-panel,#margins-page#margins-page#margins-page .mc-products-layout,#margins-page#margins-page#margins-page .mc-products-browser{transform:none!important;filter:none!important;backdrop-filter:none!important;contain:none!important;will-change:auto!important;animation:none!important}
+</style>
+<script id="mansion-margins-v122">
+(function(){
+ var page=document.getElementById('margins-page');if(!page)return;
+ function stacked(){return window.matchMedia('(max-width:700px),(max-width:1024px) and (orientation:portrait)').matches}
+ var filt=page.querySelector('.mc-product-filters'),add=page.querySelector('.mc-add-product');
+ if(filt&&add){add.innerHTML="<svg class='mi' aria-hidden='true' viewBox='0 0 24 24'><use href='#i-plus'/></svg> Add";filt.appendChild(add)}
+ var msg=document.getElementById('margins-message'),sp=page.querySelector('.mc-settings-page');
+ if(msg&&sp)sp.appendChild(msg);
+ function lowT(){return Number((document.getElementById('margin-low-threshold')||{}).value||30)}
+ function decorate(){
+  var rows=window.currentMarginExportRows||[];
+  page.querySelectorAll('#mc-product-list .mc-product-row').forEach(function(r){
+   if(r.querySelector('.mg-m'))return;
+   var d=rows.filter(function(x){return x.name===r.dataset.name&&x.channel==='Direct'})[0];
+   var m=d&&d.margin!=null?Number(d.margin):null;
+   var sp=document.createElement('span');
+   if(m==null){sp.className='mg-m';sp.textContent='No recipe'}else{sp.className='mg-m '+(m<lowT()?'low':'ok');sp.textContent=Math.round(m)+'%'}
+   var pr=r.querySelector('.mc-product-price');if(pr)pr.parentNode.insertBefore(sp,pr.nextSibling);
+  });
+ }
+ var _r=window.renderMarginProductWorkspace;
+ if(typeof _r==='function')window.renderMarginProductWorkspace=function(){var x=_r.apply(this,arguments);decorate();return x};
+ window.closeMarginSheet=function(){page.classList.remove('mg-sheet')};
+ var list=document.getElementById('mc-product-list');
+ if(list)list.addEventListener('click',function(e){if(stacked()&&e.target.closest('.mc-product-row'))page.classList.add('mg-sheet')});
+ var det=document.getElementById('mc-product-detail');
+ if(det)det.addEventListener('click',function(e){if(stacked()&&e.target===det&&e.clientY-det.getBoundingClientRect().top<34)closeMarginSheet()});
+ var _s=window.switchMarginWorkspaceTab;
+ if(typeof _s==='function')window.switchMarginWorkspaceTab=function(){closeMarginSheet();return _s.apply(this,arguments)};
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMarginSheet()});
+ var av=document.getElementById('margin-average');
+ if(av&&window.MutationObserver){var paint=function(){var v=parseFloat(av.textContent);av.classList.remove('is-good','is-warn');if(!isNaN(v))av.classList.add(v<lowT()?'is-warn':'is-good')};new MutationObserver(paint).observe(av,{childList:true,characterData:true,subtree:true});paint()}
 })();
 </script>
 </body>
